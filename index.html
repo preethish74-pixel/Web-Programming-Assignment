@@ -1,30 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home | Preethish Dsouza</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>Registration | Tech Fest 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><div class="bar"><a class="logo" href="index.html">Preethish Dsouza</a>
-<button id="menuBtn" aria-label="Open menu">&#9776;</button>
-<nav><ul>
-<li><a href="index.html" class="active">Home</a></li>
-<li><a href="resume.html">Resume</a></li>
-<li><a href="biodata.html">Bio-data</a></li>
-<li><a href="contact.html">Contact</a></li>
-</ul></nav></div></header><main>
-<section class="hero">
-<div><h1>Preethish Dsouza</h1>
-<p class="role"><span id="typed"></span><span class="cursor">&nbsp;</span></p>
-<p>Final-year B.E. Computer Science student at SMVITM who writes code in C, Java and Python, and plays sport to stay sharp. I am looking for an opportunity to learn on real projects and grow as a software engineer.</p>
-<a class="btn" href="resume.html">View resume</a><a class="btn alt" href="contact.html">Contact me</a></div>
-<img class="photo" src="photo.jpg" alt="Portrait of Preethish Dsouza">
-</section>
-<div class="quick">
-<div><b>7.0</b><span>Current CGPA, B.E. CSE</span></div>
-<div><b>3</b><span>Programming languages</span></div>
-<div><b>Ideathon</b><span>Participated, Bengaluru</span></div>
+<header><div class="bar"><span class="logo">SMVITM Tech Fest 2026</span></div></header>
+<main style="max-width:760px">
+<h1 class="page">Event registration</h1>
+<p style="margin-bottom:1.2rem;color:var(--muted)">Fill in your details and register for a technical event.</p>
+<form id="reg" action="submit.php" method="post" novalidate>
+<div class="grid2">
+<div class="row"><label for="name">Full name</label><input type="text" id="name" name="name"><div class="err"></div></div>
+<div class="row"><label for="email">Email</label><input type="email" id="email" name="email"><div class="err"></div></div>
+<div class="row"><label for="phone">Phone (10 digits)</label><input type="tel" id="phone" name="phone" maxlength="10"><div class="err"></div></div>
+<div class="row"><label for="dob">Date of birth</label><input type="date" id="dob" name="dob"><div class="err"></div></div>
+<div class="row"><label for="course">Course</label><select id="course" name="course"><option value="">Select course</option><option>B.E. CSE</option><option>B.E. ISE</option><option>B.E. ECE</option><option>B.E. Mechanical</option><option>MCA</option><option>Other</option></select><div class="err"></div></div>
+<div class="row"><label for="year">Year of study</label><select id="year" name="year"><option value="">Select year</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select><div class="err"></div></div>
 </div>
-<section class="block"><h2>Career objective</h2>
-<p>To work in a challenging software role where I can apply my programming and problem-solving skills, learn from experienced engineers, and contribute to products that help people, while growing steadily as a developer.</p></section>
-</main><footer>&copy; 2026 Preethish Dsouza &middot; SMVITM, Bantakal</footer>
+<div class="row"><fieldset class="inline"><legend>Gender</legend>
+<label><input type="radio" name="gender" value="Male"> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+<label><input type="radio" name="gender" value="Other"> Other</label><div class="err"></div></fieldset></div>
+<div class="row"><fieldset class="inline"><legend>Events (choose at least one)</legend>
+<label><input type="checkbox" name="events[]" value="Ideathon"> Ideathon</label>
+<label><input type="checkbox" name="events[]" value="Coding contest"> Coding contest</label>
+<label><input type="checkbox" name="events[]" value="Web design"> Web design</label>
+<label><input type="checkbox" name="events[]" value="Quiz"> Tech quiz</label><div class="err"></div></fieldset></div>
+<div class="row"><label for="address">Address</label><textarea id="address" name="address" rows="3"></textarea><div class="err"></div></div>
+<button class="btn" type="submit">Register now</button>
+<button class="btn alt" type="reset">Clear form</button>
+</form></main>
+<footer>&copy; 2026 SMVITM Tech Fest</footer>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="script.js"></script></body></html>

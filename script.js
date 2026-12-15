@@ -1,30 +1,24 @@
 $(function () {
-  // mobile menu
-  $('#menuBtn').on('click', function () { $('nav ul').toggleClass('open'); });
-  // typing effect
-  var roles = ['CSE student', 'Java and Python developer', 'Problem solver', 'Sports enthusiast'], r = 0, c = 0, del = false;
-  function type() {
-    var t = roles[r];
-    $('#typed').text(t.substring(0, c));
-    if (!del && c < t.length) { c++; setTimeout(type, 90); }
-    else if (!del) { del = true; setTimeout(type, 1200); }
-    else if (c > 0) { c--; setTimeout(type, 45); }
-    else { del = false; r = (r + 1) % roles.length; setTimeout(type, 300); }
+  function show(el, msg) {
+    var $e = $(el);
+    $e.filter('input,select,textarea').toggleClass('bad', !!msg);
+    $e.closest('.row').find('.err').first().text(msg || '');
+    return !msg;
   }
-  if ($('#typed').length) type();
-  // skill bars
-  setTimeout(function () { $('.fill').each(function () { $(this).css('width', $(this).data('w') + '%'); }); }, 200);
-  // contact validation
-  $('#cform').on('submit', function (ev) {
-    ev.preventDefault();
-    var ok = true;
-    $(this).find('input,textarea').each(function () {
-      var v = $.trim($(this).val()), msg = '';
-      if (!v) msg = 'This field is required.';
-      else if (this.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Enter a valid email address.';
-      $(this).toggleClass('bad', !!msg).siblings('.err').text(msg);
-      if (msg) ok = false;
-    });
-    if (ok) { $('#ok').text('Thanks, ' + $.trim($('#n').val()) + '. Your message is ready to send.').show(); this.reset(); }
+  $('#reg').on('submit', function (ev) {
+    var ok = true, v;
+    v = $.trim($('#name').val());
+    ok = show('#name', !v ? 'Enter your full name.' : !/^[A-Za-z .]{3,}$/.test(v) ? 'Use letters only, at least 3 characters.' : '') && ok;
+    v = $.trim($('#email').val());
+    ok = show('#email', !v ? 'Enter your email.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Enter a valid email address.' : '') && ok;
+    v = $('#phone').val();
+    ok = show('#phone', !/^[6-9]\d{9}$/.test(v) ? 'Enter a 10-digit mobile number.' : '') && ok;
+    ok = show('#dob', !$('#dob').val() ? 'Select your date of birth.' : '') && ok;
+    ok = show('#course', !$('#course').val() ? 'Select your course.' : '') && ok;
+    ok = show('#year', !$('#year').val() ? 'Select your year.' : '') && ok;
+    ok = show($('input[name=gender]').first(), !$('input[name=gender]:checked').length ? 'Select your gender.' : '') && ok;
+    ok = show($('input[name="events[]"]').first(), !$('input[name="events[]"]:checked').length ? 'Choose at least one event.' : '') && ok;
+    ok = show('#address', $.trim($('#address').val()).length < 5 ? 'Enter your address.' : '') && ok;
+    if (!ok) { ev.preventDefault(); $('.bad').first().focus(); }
   });
 });
